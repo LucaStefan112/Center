@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  transition:
+    color 0.1s,
+    background-color 0.1s;
+}
+
+/* Thin Scrollbar */
+::-webkit-scrollbar {
+  width: 4px; /* Adjust thickness */
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.opacity-1 {
+  opacity: 1 !important;
+}
+
+[data-slot="input-field"] {
+  display: flex;
+}
+
+/* we want: day (order 1), slash (order 2), month (order 3), slash (4), year (5) */
+[data-slot="segment"][data-type="day"] {
+  order: 1;
+}
+[data-slot="segment"][data-type="hour"] {
+  order: 1;
+}
+[data-slot="segment"][data-type="literal"]:nth-of-type(2) {
+  order: 2;
+} /* the “/” between day & month */
+[data-slot="segment"][data-type="month"] {
+  order: 3;
+}
+[data-slot="segment"][data-type="minute"] {
+  order: 3;
+}
+[data-slot="segment"][data-type="literal"]:nth-of-type(4) {
+  order: 4;
+} /* the “/” between month & year */
+[data-slot="segment"][data-type="year"] {
+  order: 5;
+}
